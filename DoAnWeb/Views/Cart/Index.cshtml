@@ -1,0 +1,126 @@
+﻿@model List<DoAnWeb.Models.CartItem>
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+    decimal tongTien = 0;
+    if (Model != null)
+    {
+        foreach (var i in Model)
+        {
+            tongTien += i.Price * i.Quantity;
+        }
+    }
+}
+
+<div class="cart-container">
+
+    <h2 class="cart-title">Giỏ hàng của bạn</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="cart-empty">
+            <p>Giỏ hàng đang trống.</p>
+            <a href="@Url.Action("Index", "Products")" class="btn btn-outline-primary">
+                Tiếp tục mua sắm
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            <div class="col-md-8">
+                <table class="table cart-table">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th class="text-center" style="width:110px;">Đơn giá</th>
+                            <th class="text-center" style="width:90px;">SL</th>
+                            <th class="text-center" style="width:130px;">Thành tiền</th>
+                            <th class="text-center" style="width:80px;">Xóa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            var thanhTien = item.Price * item.Quantity;
+                            <tr>
+                                <td class="cart-product-cell">
+                                    <div class="cart-product-info">
+                                        <div class="cart-product-img">
+                                            @if (!string.IsNullOrEmpty(item.ImagePro))
+                                            {
+                                                <img src="@Url.Content(item.ImagePro)" class="product-img" />
+                                            }
+                                        </div>
+                                        <div class="cart-product-name">
+                                            <strong>@item.NamePro</strong>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    @string.Format("{0:N0}đ", item.Price)
+                                </td>
+                                <td class="text-center">
+                                    @item.Quantity
+                                </td>
+                                <td class="text-center cart-money">
+                                    @string.Format("{0:N0}đ", thanhTien)
+                                </td>
+                                <td class="text-center">
+                                    <a href="@Url.Action("Remove", "Cart", new { id = item.ProductID })"
+                                       class="btn btn-danger btn-xs cart-remove-btn"
+                                       onclick="return confirm('Xóa sản phẩm này khỏi giỏ hàng?');">
+                                        <i class="fa fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <a href="@Url.Action("Index", "Products")" class="btn btn-primary">
+                    « Tiếp tục mua sắm
+                </a>
+                <a href="@Url.Action("Clear", "Cart")"
+                   class="btn btn-link cart-clear-link"
+                   onclick="return confirm('Xóa toàn bộ giỏ hàng?');">
+                    Xóa toàn bộ giỏ hàng
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <div class="cart-summary">
+                    <h3>Tổng kết đơn hàng</h3>
+
+                    <div class="cart-summary-row">
+                        <span>Tạm tính:</span>
+                        <strong>@string.Format("{0:N0}đ", tongTien)</strong>
+                    </div>
+
+                    <div class="cart-summary-row">
+                        <span>Phí vận chuyển:</span>
+                        <strong>Miễn phí</strong>
+                    </div>
+
+                    <hr />
+
+                    <div class="cart-summary-total">
+                        <span>Tổng cộng:</span>
+                        <span class="cart-summary-money">
+                            @string.Format("{0:N0}đ", tongTien)
+                        </span>
+                    </div>
+
+                    <a href="@Url.Action("Checkout", "Cart")" class="btn btn-danger btn-block cart-checkout-btn">
+                        Tiến hành đặt hàng
+                    </a>
+                    <p class="cart-summary-note">
+                        * Bạn sẽ nhập địa chỉ nhận hàng ở bước tiếp theo.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    }
+</div>

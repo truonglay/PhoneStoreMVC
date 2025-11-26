@@ -1,0 +1,29 @@
+﻿@{
+    ViewBag.Title = "Trang quản trị";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 style="margin-top:20px;">Bảng điều khiển Admin</h2>
+
+<div class="row" style="margin-top:30px;">
+
+    <!-- QUẢN LÝ SẢN PHẨM -->
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h4>Quản lý sản phẩm</h4>
+            <p>Thêm, xóa, sửa, quản lý danh sách sản phẩm.</p>
+            <a class="btn btn-primary" href="@Url.Action("Index", "AdminProduct")">Đi đến</a>
+        </div>
+    </div>
+
+    <!-- QUẢN LÝ ĐƠN HÀNG -->
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h4>Quản lý đơn hàng</h4>
+            <p>Xem danh sách đơn, thông tin khách hàng, tổng tiền.</p>
+            <a class="btn btn-success" href="@Url.Action("Index", "AdminOrder")">Đi đến</a>
+        </div>
+    </div>
+
+
+</div>

@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html>
+
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>@ViewBag.Title - Phone Store</title>
+
+        <!-- ICON -->
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+        <!-- BOOTSTRAP TRƯỚC -->
+        @Styles.Render("~/Content/css")
+        @Styles.Render("~/bundles/modernizr")
+
+        <!-- CSS TỰ VIẾT - LUÔN ĐẶT SAU BOOTSTRAP -->
+        <link href="~/Content/Layout.css" rel="stylesheet" />
+
+        <!-- GOOGLE FONT -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+        <link href="~/Content/Layout.css" rel="stylesheet" />
+    </head>
+    <body>
+        <div class="page-background-overlay" style="margin-top:70px;">
+
+        </div>
+
+        <div class="side-banner left-banner">
+            <a href="https://localhost:44384/Products">
+                <img src="~/Images/backgourd/left/bé_cáo-removebg-preview.png" />
+            </a>
+        </div>
+
+        <div class="side-banner right-banner">
+            <a href="https://localhost:44384/Products">
+                <img src="~/Images/backgourd/left/phi.png" />
+            </a>
+        </div>
+        <style>
+            body {
+                background-image: url('/Images/bg3.jpg'); /* đổi tên file đúng với của bạn */
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-attachment: fixed; /* giữ ảnh đứng yên khi cuộn */
+            }
+            /* nếu muốn tối nhẹ nền cho slider nổi bật */
+            .background-overlay {
+                backdrop-filter: brightness(80%);
+            }
+        </style>
+        <nav class="Toplayout">
+            <div class="top-nav-container">
+
+                <!-- 1) LOGO BÊN TRÁI -->
+                <div class="logo-left">
+                    <img src="~/Images/Logo.jpg" class="mainlogo" />
+                </div>
+
+                <!-- 2) THANH TÌM KIẾM Ở GIỮA -->
+                <div class="search-center">
+                    <form class="search-form" action="[Controller/Action]" method="get">
+                        <input type="text" name="q" placeholder="Bạn muốn mua gì hôm nay?" class="search-input" />
+                        <button type="submit" class="search-button">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 3) MENU BÊN PHẢI -->
+                <div class="menu">
+                    <ul class="link">
+                        <li>@Html.ActionLink("Trang chủ", "Index", "Home")</li>
+                        <li>@Html.ActionLink("Sản phẩm", "Index", "Products")</li>
+
+                        @if (Session["Role"] != null && Session["Role"].ToString() == "Admin")
+                        {
+                            <li><a href="@Url.Action("Index","AdminDashboard")" style="color:yellow;font-weight:bold;">Trang quản trị</a></li>
+                        }
+
+                        @if (Session["NameCus"] != null)
+                        {
+                            <li><span style="color:white">Xin chào, @Session["NameCus"]!</span></li>
+                            <li><a href="@Url.Action("Logout","Account")">Đăng Xuất</a></li>
+                        }
+                        else
+                        {
+                            <li>@Html.ActionLink("Đăng ký", "Register", "Account")</li>
+                            <li>@Html.ActionLink("Đăng nhập", "Login", "Account")</li>
+                        }
+
+                        <li>@Html.ActionLink("Giỏ hàng", "Index", "Cart")</li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+
+
+        <div class="container body-content" style="margin-top:70px;">
+            @RenderBody()
+            <hr />
+            <div class="footer">
+                <footer>
+                    <div class="container footer-main-content">
+                        <div class="footer-column footer-left">
+                            <h3>THU BẰNG GIÁ BÁN</h3>
+                            <p>Áp dụng chính sách mua lại máy cũ với mức giá tốt nhất, hỗ trợ khách hàng nâng cấp lên sản phẩm mới một cách dễ dàng.</p>
+                        </div>
+
+                        <div class="footer-column footer-right">
+                            <h3>CHÍNH SÁCH</h3>
+                            <ul class="policy-list">
+                                <li>Chính sách bảo hành & đổi trả</li>
+                                <li>Chính sách bảo hành 12 tháng 1 đổi 1</li>
+                                <li>Cam kết chất lượng</li>
+                                <li>Chính sách bảo mật</li>
+                            </ul>
+                        </div>
+                        <div class="footer-column footer-right-right">
+                            <h3>MUA HÀNG</h3>
+                            <ul class="policy-list">
+                                <li>Hướng dẫn mua hàng</li>
+                                <li>Quy trình mua hàng</li>
+                                <li>Phương thức thanh toán</li>
+                                <li>Phương thức vận chuyển</li>
+                                <li>Phương thức trả góp</li>
+                            </ul>
+                        </div>
+                        <div class="footer-column footer-right-right">
+                            <h3> ĐIỀU KHOẢN DỊCH VỤ </h3>
+                            <ul class="policy-list">
+                                <li>Điều khoản sử dụng</li>
+                                <li>
+                                    Cam kết bảo mật
+                                </li>
+                                <li>Giới thiệu</li>
+                                <li>Liên hệ</li>
+                            </ul>
+                        </div>
+                        <div class="logo-Lh">
+                            <h3> KẾT NỐI VỚI CHÚNG TÔI : </h3>
+                            <a href="https://id.zalo.me/account?continue=http%3A%2F%2Fzalo.me%2F0813600999">
+                                <img src="~/Images/zalo.jpg" class="Logo" />
+                            </a>
+                            <a href="https://www.facebook.com/">
+                                <img src="~/Images/fb.jpg" class="Logo" />
+                            </a>
+                            <a href="https://localhost:44384/Home/Index">
+                                <img src="~/Images/gg.jpg" class="Logo" />
+                            </a>
+                        </div>
+                        <div class="email-km">
+
+                        </div>
+                    </div>
+
+                    <div class="mappaytuvankythuat">
+
+                        <div class="column-map">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15679.107420094408!2d106.6288259385866!3d10.75167368538768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752c2a833fb28d%3A0xa6465b52e62c258a!2zNzE0QS9DMSDEkMaw4budbmcgc-G7kSAxMCwgUGjGsOG7nW5nIDEzLCBRdeG6rW4gNiwgVGjDoG5oIHBo4buRIEjhu5MgQ2jDrSBNaW5oLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1764002940286!5m2!1svi!2s"
+                                    width="350" height="345" style="border:5px;"
+                                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <div class="column-pay">
+                            <h4 class="titelTT">THANH TOÁN</h4>
+                            <div class="pay">
+                                <img src="~/Images/applepay.jpg" class="logo4" />
+                                <img src="~/Images/creditcard.jpg" class="logo4" />
+                                <img src="~/Images/samsungpay.jpg" class="logo4" />
+                                <img src="~/Images/visa.jpg" class="logo4" />
+                                <img src="~/Images/vnpay.jpg" class="logo4" />
+                                <img src="~/Images/zlpay.jpg" class="logo4" />
+                                <img src="~/Images/paypal.jpg" class="logo4" />
+                            </div>
+                        </div>
+
+                        <div class="column-tuvankythuat">
+                            <div class="tuvan">
+
+                                <h5 class="tieude"> Tư Vấn mua hàng</h5>
+                                <a class="sdt">
+                                    0774086220 (chi nhánh 1)
+                                </a>
+                                <a class="giolam">
+                                    (Từ 00h00 - 00h01)
+                                </a>
+                            </div>
+                            <div class="kythuat">
+                                <h5 class="tieude"> Bảo hành - Hỗ trợ kỹ thuật</h5>
+                                <a class="sdt">
+                                    1900.0000 (chi nhánh 2)
+                                </a>
+                                <a class="giolam">
+                                    (Từ 00h00 - 00h01)
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="footer-bottom">
+                        <hr />
+                        <p>&copy; @DateTime.Now.Year - Phone Store</p>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        @Scripts.Render("~/bundles/jquery")
+        @Scripts.Render("~/bundles/bootstrap")
+        @RenderSection("scripts", required: false)
+    </body>
+
+</html>

@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = null;
+}
+
+<h2 class="page-title">@ViewBag.Title</h2>
+<div class="carousel-container">
+    <div class="carousel-track">
+        <div class="carousel-slide">
+            <div class="banner-image-full-width">
+                <img src="~/Images/banner.jpg" alt="iPhone 16 Pro Max Shopping Event" class="main-banner-image" />
+            </div>
+            <div class="promotion-content-area">
+                <h3>Sự kiện Mua sắm Đặc biệt</h3>
+                <p>Ưu đãi giới hạn! Chỉ còn:</p>
+                <div class="countdown">
+                    <span id="hours-iphone">00</span> giờ :
+                    <span id="minutes-iphone">00</span> phút :
+                    <span id="seconds-iphone">00</span> giây
+                </div>
+                <a href="https://localhost:44384/Products" class="banner-button">Mua sắm ngay</a>
+
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="banner-image-full-width">
+                <img src="~/Images/banner1.jpg" alt="iPad Pro M4 Event" class="main-banner-image" />
+            </div>
+            <div class="promotion-content-area">
+                <h3>iPad Pro M4: Sức mạnh đột phá</h3>
+                <p>Đặt trước ngay để nhận ưu đãi đặc quyền!</p>
+                <div class="countdown">
+                    <span id="hours-ipad">00</span> giờ :
+                    <span id="minutes-ipad">00</span> phút :
+                    <span id="seconds-ipad">00</span> giây
+                </div>
+                <a href="https://localhost:44384/Products" class="banner-button">Xem chi tiết</a>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="banner-image-full-width">
+                <img src="~/Images/banner2.jpg" alt="AirPods Pro 2 - Mua 1 tặng 1" class="main-banner-image" />
+            </div>
+            <div class="promotion-content-area">
+                <h3>Khuyến mãi độc quyền tai nghe</h3>
+                <p>AirPods Pro 2: Mua 1 Tặng 1 phiên bản giới hạn!</p>
+                <div class="countdown">
+                    <span id="hours-airpods">00</span> giờ :
+                    <span id="minutes-airpods">00</span> phút :
+                    <span id="seconds-airpods">00</span> giây
+                </div>
+                <a href="https://localhost:44384/Account/Login" class="banner-button">Nhận ưu đãi</a>
+            </div>
+        </div>
+    </div>
+
+    <button class="carousel-button prev">&#10094;</button> <button class="carousel-button next">&#10095;</button>
+    @*javascript*@
+<script src="~/Scripts/scriptbanner.js"></script>
+</div>
+<div class="reviewsanpham">
+    <div class="titleRV">REVIEWS SẢN PHẨM</div>
+
+    <div class="columnRV">
+
+        <div class="videoRV">
+            <video src="~/Images/Review/(1064) YouTube.mp4"
+                   controls
+                   poster="~/Images/Review/17proma.jpg"
+                   class="imageRV">
+            </video>
+
+        </div>
+
+        <div class="videoRV">
+            <video src="~/Images/Review/Top lý do sở hữu ngay Xiaomi 15T Pro - CellphoneS.mp4"
+                   controls
+                   poster="~/Images/Review/Xiaomi.png"
+                   class="imageRV">
+            </video>
+
+        </div>
+
+        <div class="videoRV">
+            <video src="~/Images/Review/(1064) OPPO Find X9 Pro - Top lý do nên SỞ HỮU NGAY! - CellphoneS - YouTube.mp4"
+                   controls
+                   poster="~/Images/Review/oppo.jpg"
+                   class="imageRV">
+            </video>
+
+        </div>
+        <div class="videoRV">
+            <video src="~/Images/Review/(1064) YouTube.mp4"
+                   controls
+                   poster="~/Images/Review/apple-iphone-16e-.jpg"
+                   class="imageRV">
+            </video>
+        </div>
+
+    </div>
+    
+</div>

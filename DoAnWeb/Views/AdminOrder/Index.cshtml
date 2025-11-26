@@ -1,0 +1,25 @@
+﻿@model List<DoAnWeb.Models.OrderPro>
+
+<h2>Danh sách đơn hàng</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID đơn</th>
+            <th>ID khách hàng</th>
+            <th>Ngày đặt</th>
+            <th>Địa chỉ giao hàng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.ID</td>
+                <td>@o.IDCus</td>
+                <td>@o.DateOrder</td>
+                <td>@o.AddressDeliverry</td>
+            </tr>
+        }
+    </tbody>
+</table>

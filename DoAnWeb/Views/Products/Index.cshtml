@@ -1,0 +1,102 @@
+﻿@model IEnumerable<DoAnWeb.Models.Product>
+
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+    string currentCate = ViewBag.CurrentCate as string;
+    string currentPrice = ViewBag.CurrentPrice as string;
+}
+
+<h2 class="page-title">Danh sách sản phẩm</h2>
+
+<div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3">
+        <div class="sidebar">
+            <h4>Danh mục</h4>
+            <ul class="list-group">
+                <li class="list-group-item @(string.IsNullOrEmpty(currentCate) ? "active" : "")">
+                    <a href="@Url.Action("Index","Products", new { cate = (string)null, price = currentPrice })">
+                        Tất cả
+                    </a>
+                </li>
+                <li class="list-group-item @(currentCate == "IP" ? "active" : "")">
+                    <a href="@Url.Action("Index","Products", new { cate = "IP", price = currentPrice })">
+                        iPhone
+                    </a>
+                </li>
+                <li class="list-group-item @(currentCate == "SS" ? "active" : "")">
+                    <a href="@Url.Action("Index","Products", new { cate = "SS", price = currentPrice })">
+                        Samsung
+                    </a>
+                </li>
+                <li class="list-group-item @(currentCate == "XIAOMI" ? "active" : "")">
+                    <a href="@Url.Action("Index","Products", new { cate = "XIAOMI", price = currentPrice })">
+                        Xiaomi
+                    </a>
+                </li>
+                <li class="list-group-item @(currentCate == "OTHER" ? "active" : "")">
+                    <a href="@Url.Action("Index","Products", new { cate = "OTHER", price = currentPrice })">
+                        Khác
+                    </a>
+                </li>
+            </ul>
+
+            <h4 class="mt-4">Khoảng giá</h4>
+            <ul class="list-group">
+                <li class="list-group-item @(currentPrice == "1" ? "active" : "")">
+                    <a href="@Url.Action("Index","Products", new { cate = currentCate, price = "1" })">
+                        Dưới 5 triệu
+                    </a>
+                </li>
+                <li class="list-group-item @(currentPrice == "2" ? "active" : "")">
+                    <a href="@Url.Action("Index","Products", new { cate = currentCate, price = "2" })">
+                        5 – 10 triệu
+                    </a>
+                </li>
+                <li class="list-group-item @(currentPrice == "3" ? "active" : "")">
+                    <a href="@Url.Action("Index","Products", new { cate = currentCate, price = "3" })">
+                        10 – 20 triệu
+                    </a>
+                </li>
+                <li class="list-group-item @(currentPrice == "4" ? "active" : "")">
+                    <a href="@Url.Action("Index","Products", new { cate = currentCate, price = "4" })">
+                        Trên 20 triệu
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Products -->
+    <div class="col-md-9">
+        <div class="row">
+
+            @if (Model == null || !Model.Any())
+            {
+                <p>Không tìm thấy sản phẩm nào.</p>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    <div class="col-md-4">
+                        <div class="product-card">
+                            <img src="@Url.Content(item.ImagePro)" class="product-img" />
+                            <div class="p-3">
+                                <div class="title">@item.NamePro</div>
+                                <div class="desc">@item.DecriptionPro</div>
+                                <div class="price">@string.Format("{0:N0}đ", item.Price ?? 0)</div>
+                                <a href="@Url.Action("Add","Cart", new { id = item.ProductID })"
+                                   class="btn btn-primary btn-sm btn-custom">Thêm vào giỏ</a>
+                                <a href="@Url.Action("Details","Products", new { id = item.ProductID })"
+                                   class="btn btn-default btn-sm btn-custom">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,47 @@
+﻿@{
+    ViewBag.Title = "Thêm sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="page-title">Thêm sản phẩm</h2>
+
+<div class="form-card">
+    <form action="/AdminProduct/Create" method="post" enctype="multipart/form-data">
+
+        <label>Tên sản phẩm</label>
+        <input type="text" name="NamePro" class="form-control" required />
+
+        <label>Mô tả</label>
+        <input type="text" name="DecriptionPro" class="form-control" required />
+
+        <label>Danh mục</label>
+        <input type="text" name="IDCate" class="form-control" required />
+
+        <label>Giá</label>
+        <input type="number" name="Price" class="form-control" required />
+
+        <label>Ảnh sản phẩm</label>
+        <input type="file" name="ImageFile" class="form-control" accept="image/*" required />
+
+        <button class="btn btn-success" style="margin-top:15px;">Thêm sản phẩm</button>
+    </form>
+</div>
+
+<style>
+    .form-card {
+        width: 400px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 7px;
+        margin-bottom: 10px;
+    }
+
+    .page-title {
+        margin-bottom: 20px;
+    }
+</style>

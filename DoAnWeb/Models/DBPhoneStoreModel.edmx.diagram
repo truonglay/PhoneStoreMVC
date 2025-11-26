@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="08719fdff31c4bfcbbe6502a08c9aa99" Name="Diagram1" ZoomLevel="86">
+        <EntityTypeShape EntityType="DBPhoneStoreModel.AdminUser" Width="1.5" PointX="5.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBPhoneStoreModel.Category" Width="1.5" PointX="0.75" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBPhoneStoreModel.Customer" Width="1.5" PointX="0.75" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBPhoneStoreModel.OrderDetail" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBPhoneStoreModel.OrderPro" Width="1.5" PointX="3" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DBPhoneStoreModel.Product" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="DBPhoneStoreModel.FK_Pro_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="DBPhoneStoreModel.FK__OrderPro__IDCus__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="DBPhoneStoreModel.FK__OrderDeta__IDOrd__4316F928" ManuallyRouted="false" />
+        <AssociationConnector Association="DBPhoneStoreModel.FK__OrderDeta__IDPro__4222D4EF" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

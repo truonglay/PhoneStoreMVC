@@ -1,0 +1,36 @@
+﻿@{
+    ViewBag.Title = "Đặt hàng";
+}
+
+<div class="checkout-container">
+
+    <div class="checkout-card">
+        <h2 class="checkout-title">Đặt hàng</h2>
+
+        <p class="checkout-subtitle">
+            Vui lòng nhập địa chỉ giao hàng để hoàn tất đơn hàng.
+        </p>
+
+        <form method="post" action="@Url.Action("Checkout", "Cart")">
+
+            <div class="form-group">
+                <label for="AddressDelivery">Địa chỉ giao hàng</label>
+                <textarea id="AddressDelivery"
+                          name="AddressDelivery"
+                          class="form-control checkout-textarea"
+                          placeholder="Ví dụ: 123 Lê Văn Việt, Phường Hiệp Phú, TP. Thủ Đức"
+                          required></textarea>
+            </div>
+
+            <div class="checkout-actions">
+                <button type="submit" class="btn checkout-submit">Xác nhận đặt hàng</button>
+
+                <a href="@Url.Action("Index","Cart")" class="btn checkout-back">
+                    Quay lại giỏ hàng
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</div>

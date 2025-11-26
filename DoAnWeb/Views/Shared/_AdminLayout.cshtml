@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Admin Panel</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #1e1e2d;
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding-top: 25px;
+        }
+
+            .sidebar h2 {
+                text-align: center;
+                margin-bottom: 30px;
+                font-size: 24px;
+                font-weight: bold;
+            }
+
+            .sidebar a {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 22px;
+                color: #ccc;
+                text-decoration: none;
+                font-size: 16px;
+                transition: 0.2s;
+            }
+
+                .sidebar a:hover {
+                    background: #343447;
+                    color: #fff;
+                }
+
+        .logout-btn {
+            color: #ff4d4d !important;
+        }
+
+        /* CONTENT AREA */
+        .content {
+            margin-left: 260px;
+            padding: 25px;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* TABLE DESIGN */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+            table thead {
+                background: #1e1e2d;
+                color: white;
+            }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f7f7f7;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #007bff;
+        }
+
+        .btn-warning {
+            background: #ff9800;
+        }
+
+        .btn-danger {
+            background: #e91e63;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        /* FORM CARD */
+        .form-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            width: 460px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.08);
+        }
+
+            .form-card input, .form-card select {
+                width: 100%;
+                padding: 10px;
+                margin: 12px 0;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+            }
+
+            .form-card label {
+                font-weight: bold;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Admin</h2>
+
+        <a href="/AdminDashboard"><i class="fa-solid fa-gauge"></i>Bảng điều khiển</a>
+        <a href="/AdminProduct"><i class="fa-solid fa-mobile-screen"></i>Quản lý sản phẩm</a>
+        <a href="/AdminOrder"><i class="fa-solid fa-cart-shopping"></i>Quản lý đơn hàng</a>
+
+        <a href="/Account/Logout" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+        </a>
+    </div>
+
+    <div class="content">
+        @RenderBody()
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+﻿@model DoAnWeb.Models.Product
+
+@{
+    ViewBag.Title = "Sửa sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="page-title">Sửa sản phẩm</h2>
+
+<div class="form-card">
+    <form action="/AdminProduct/Edit/@Model.ProductID" method="post" enctype="multipart/form-data">
+
+        <label>Tên sản phẩm</label>
+        <input type="text" name="NamePro" value="@Model.NamePro" required />
+
+        <label>Mô tả</label>
+        <input type="text" name="DecriptionPro" value="@Model.DecriptionPro" required />
+
+        <label>Danh mục</label>
+        <input type="text" name="IDCate" value="@Model.IDCate" required />
+
+        <label>Giá</label>
+        <input type="number" name="Price" value="@Model.Price" required />
+
+        <label>Ảnh hiện tại</label><br>
+        <img src="@Model.ImagePro" width="120" style="border-radius:6px;margin-bottom:10px;" />
+
+        <label>Ảnh mới (tùy chọn)</label>
+        <input type="file" name="ImageFile" accept="image/*" />
+
+        <button class="btn btn-success" style="margin-top:15px;">Lưu thay đổi</button>
+    </form>
+
+</div>
+
+<style>
+    .form-card {
+        width: 400px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 7px;
+        margin-bottom: 10px;
+    }
+
+    .page-title {
+        margin-bottom: 20px;
+    }
+</style>

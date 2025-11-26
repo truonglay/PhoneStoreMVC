@@ -1,0 +1,49 @@
+﻿@{
+    ViewBag.Title = "Đăng ký";
+}
+
+<div class="account-container">
+    <div class="register-card">
+        <h2>Đăng ký tài khoản</h2>
+        <p class="register-subtitle">
+            Tạo tài khoản để đặt hàng, xem lịch sử mua hàng và nhận các ưu đãi đặc biệt.
+        </p>
+
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+        {
+            <div class="form-group">
+                <label>Họ tên</label>
+                <input type="text" name="NameCus" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Số điện thoại</label>
+                <input type="text" name="PhoneCus" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="EmailCus" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Tên đăng nhập</label>
+                <input type="text" name="UserName" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" name="PasswordCus" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-register">
+                Đăng ký
+            </button>
+
+            <p class="register-note">
+                Đã có tài khoản?
+                @Html.ActionLink("Đăng nhập ngay", "Login", "Account")
+            </p>
+        }
+    </div>
+</div>

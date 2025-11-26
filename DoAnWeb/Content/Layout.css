@@ -1,0 +1,1110 @@
+﻿
+
+.mainlogo {
+    width: 55px; /* GIẢM LOGO CHO GỌN */
+    height: 55px;
+    border-radius: 50%;
+}
+.footer-column footer-left{
+    color:white;
+}
+.footer{
+    color:white;
+}
+.Toplayout {
+    background-color: #004d99;
+    width: 100%;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    padding: 0 20px;
+}
+
+.navbar-brand { /*Tên thương hiệu*/
+    color: #ffffff !important; /* Màu chữ trắng */
+    font-size: 24px;
+    font-weight: bold;
+    padding-top: 15px;
+}
+
+.navbar-right li a { /*các link menu*/
+    color: #c0c0c0 !important; /* Màu chữ xám nhạt */
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: 500;
+    text-decoration: none;
+    text-align: center;
+}
+
+.nav navbar-nav navbar-right {
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu .navbar-nav {
+    font-family: 'Oswald', sans-serif; /* Sử dụng font đã import */
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+
+    .menu.navbar-nav li a:hover {
+        background-color: aqua;
+        border-radius: 4px;
+    }
+
+.link {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    justify-content: space-around;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    /* Tùy chọn: Đảm bảo menu chiếm đủ không gian ngang */
+    flex-grow: 1;
+    margin-left: 20px;
+}
+
+.Toplayout ul.link li a {
+    font-size: 15px;
+    padding: 8px 12px;
+    color: white;
+}
+
+    .Toplayout ul.link li a:hover {
+        /* Đổi màu nền nhẹ khi di chuột */
+        background-color: rgba(255, 255, 255, 0.15);
+        border-radius: 4px; /* Bo góc nhẹ */
+        color: #e6e6e6; /* Đổi màu chữ hơi sáng hơn */
+    }
+
+.search-form {
+    display: flex;
+    width: 100%;
+    max-width: 600px; /* Điều chỉnh chiều rộng tối đa */
+    /* *QUAN TRỌNG: Tạo viền tròn và màu trắng */
+    border: 1px solid #e0e0e0; /* Viền mờ */
+    border-radius: 30px; /* Bo góc mạnh (tùy chỉnh để có hình bầu dục) */
+    background-color: white; /* Nền trắng */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Thêm bóng mờ */
+}
+
+/* --- Thiết lập cho Ô Input (Nội dung tìm kiếm) --- */
+.search-input {
+    flex-grow: 1;
+    padding: 10px 15px; /* Tăng padding để thanh tìm kiếm cao hơn */
+    border: none;
+    outline: none;
+    font-size: 1em;
+    /* Di chuyển placeholder vào giữa (nếu muốn) */
+    text-align: left;
+    /* Bỏ padding bên trái nếu bạn muốn Icon nằm sát bên trái Input */
+    /* padding-left: 0; */
+}
+
+/* --- Thiết lập cho Nút Tìm kiếm (Icon Kính lúp) --- */
+.search-button {
+    /* Nút sẽ đóng vai trò chứa Icon kính lúp */
+    background: none; /* Bỏ màu nền nút */
+    border: none;
+    cursor: pointer;
+    color: #444; /* Màu xám cho icon */
+    font-size: 1.2em; /* Kích thước Icon */
+    padding: 10px 15px 10px 10px; /* Căn chỉnh vị trí Icon bên phải */
+    /* *QUAN TRỌNG: Căn chỉnh icon sát bên trái input */
+    order: -1; /* Đẩy nút về phía trước (trước input) */
+}
+
+/* Đảm bảo Menu vẫn nằm bên phải */
+.Toplayout ul.link {
+    flex-shrink: 0; /* Ngăn menu bị thu nhỏ */
+}
+
+.fa-solid fa-house {
+    color: white;
+}
+/* 1. Định nghĩa Container chính cho hai cột */
+.footer-main-content {
+    display: flex; /* <-- QUAN TRỌNG NHẤT: Bật Flexbox */
+    justify-content: space-between; /* Đẩy cột trái và phải ra xa nhau */
+    padding: 30px 15px; /* Thêm khoảng đệm trên và dưới */
+    flex-wrap: wrap; /* Cho phép các mục xuống dòng trên màn hình nhỏ */
+}
+
+/* 2. Định dạng chung cho các cột */
+.footer-column {
+    flex-basis: 23%; /* Chiếm khoảng 23% chiều ngang để có khe hở */
+    padding: 0 10px;
+    box-sizing: border-box; /* Đảm bảo padding không làm tăng tổng chiều rộng */
+}
+
+
+
+/* 6. Định dạng phần copyright dưới cùng */
+.footer-bottom {
+    text-align: center;
+    padding: 15px 0; /* Tăng padding để có khoảng trống đẹp hơn */
+    background-color: #f8f8f8;
+    margin-top: 20px; /* Khoảng cách với các cột trên */
+}
+
+.footer-left {
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+}
+
+.logo-Lh {
+    background-color: black;
+    color: white;
+    margin: 0 5px;
+    display: flex;
+    padding: 10px 15px;
+    margin-left: -15px;
+    margin-right: -15px;
+    width: calc(100% + 30px);
+}
+
+.Logo {
+    width: 30px; /* Kích thước chiều rộng của logo */
+    height: 30px; /* Kích thước chiều cao của logo */
+    margin: 0 10px; /* Khoảng cách giữa các logo */
+    vertical-align: middle; /* Căn giữa theo chiều dọc với nhau */
+    border-radius: 5px; /* Bo tròn nhẹ góc của icon */
+    display: inline-block;
+}
+
+.column-map {
+    flex-basis: 35%; /* Tỷ lệ chiều rộng */
+    padding-right: 10px;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+    .column-map iframe {
+        max-width: 100%; /* Buộc Map co giãn */
+        height: auto;
+    }
+
+.column-pay {
+    flex-basis: 30%;
+    padding: 20px 10px;
+    grid-template-columns: repeat(3, 1fr);
+    color: white;
+    gap: 10px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.column-tuvankythuat {
+    flex-basis: 35%; /* Tỷ lệ chiều rộng còn lại */
+    padding: 25px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.mappaytuvankythuat {
+    position: relative;
+    text-align: left;
+    background-color: #004d99;
+    display: flex;
+    justify-content: space-between; /* Chia đều không gian */
+    width: 100%;
+    height: auto;
+    align-items: flex-start;
+}
+
+.titleTT {
+    color: white;
+    text-align: center;
+    margin-bottom: 15px;
+    grid-column: 1 / span 2;
+}
+.titleRV {
+    color:white;
+}
+
+.pay h3 {
+    color: white;
+    text-align: center;
+    margin-top: 0;
+}
+
+.logo4 {
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    width: 100px; /* Giới hạn chiều rộng cho lưới logo */
+    height: 40px;
+    margin: 10px auto 0 auto; /* Căn giữa nhóm logo */
+}
+
+.lienhe {
+    display: grid;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.kythuat {
+    display: grid;
+    margin-top: 0;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.tieude {
+    font-size: 18px;
+    font-weight: bold; /* Chữ đậm */
+    color: white; /* Đảm bảo màu trắng */
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.sdt {
+    font-size: 20px; /* Kích thước chữ lớn */
+    font-weight: bold; /* Rất đậm */
+    color: white;
+    margin-top: 0;
+    margin-bottom: 5px;
+    text-decoration: none;
+}
+
+.giolam {
+    font-size: 14px; /* Kích thước chữ nhỏ hơn */
+    color: white;
+    margin: 0;
+    text-decoration: none;
+}
+
+.tuvan {
+    display: grid;
+    margin-bottom: 30px;
+}
+
+
+
+/*Banner Trang chủ*/
+.promotion-banner {
+    /* Đặt nền tối hoặc màu xanh đậm để làm nổi bật hình ảnh sản phẩm */
+    background-color: #0d0d0d; /* Màu đen than hoặc màu nền tương tự ảnh banner */
+    color: #f0f0f0; /* Màu chữ trắng/xám nhạt để tạo độ tương phản */
+    padding: 30px 20px; /* Tăng đệm để có không gian */
+    text-align: center; /* Căn giữa nội dung */
+    margin: 25px 0; /* Khoảng cách trên và dưới banner */
+    border-radius: 12px; /* Bo tròn góc lớn hơn */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Bóng đổ mạnh hơn để tạo chiều sâu */
+    position: relative; /* Quan trọng cho các hiệu ứng overlay sau này */
+    overflow: hidden; /* Đảm bảo mọi thứ nằm gọn bên trong */
+}
+
+/* Kiểu cho hình ảnh banner */
+.banner-image {
+    max-width: 100%;
+    height: auto; /* Giữ tỷ lệ khung hình */
+    border-radius: 8px; /* Bo tròn nhẹ cho ảnh */
+    margin-bottom: 25px; /* Khoảng cách với nội dung bên dưới */
+    object-fit: contain; /* Đảm bảo hình ảnh vừa vặn mà không bị cắt xén */
+    /* Có thể thêm hiệu ứng nhẹ để ảnh nổi bật hơn */
+    transition: transform 0.3s ease-in-out;
+}
+
+.promotion-banner:hover .banner-image {
+    transform: scale(1.02); /* Phóng to nhẹ khi hover */
+}
+
+
+/* Tạo một lớp phủ (overlay) mờ để nội dung dễ đọc hơn trên ảnh nền */
+/* Nếu bạn muốn văn bản nằm trực tiếp trên ảnh, cần điều chỉnh lại */
+.banner-content {
+    position: relative; /* Để nội dung nằm trên ảnh nếu ảnh là nền */
+    z-index: 2; /* Đảm bảo nội dung hiển thị trên ảnh hoặc overlay */
+    padding: 15px;
+}
+
+.promotion-banner h3 {
+    margin-top: 0;
+    font-size: 2.2em; /* Kích thước lớn hơn cho tiêu đề */
+    font-weight: 700; /* Đậm hơn */
+    color: #ffd700; /* Màu vàng Gold để phù hợp với iPhone */
+    text-transform: uppercase; /* Chữ hoa cho tiêu đề */
+    letter-spacing: 2px; /* Khoảng cách chữ */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Bóng đổ cho chữ */
+}
+
+.promotion-banner p {
+    font-size: 1.2em; /* Kích thước lớn hơn cho mô tả */
+    margin-bottom: 20px;
+    color: #cccccc; /* Màu xám nhạt */
+}
+
+/* Kiểu cho khu vực đếm ngược */
+.countdown {
+    font-family: 'Roboto Mono', monospace; /* Font monospace cho số để trông "kỹ thuật" hơn */
+    font-size: 2.5em; /* Kích thước lớn hơn rất nhiều */
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: #ffb700; /* Màu cam-vàng rực rỡ */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+    .countdown span {
+        background-color: rgba(255, 255, 255, 0.1); /* Nền mờ cho số */
+        padding: 8px 15px; /* Đệm lớn hơn */
+        border-radius: 6px;
+        display: inline-block;
+        min-width: 60px; /* Đảm bảo các số có độ rộng tối thiểu */
+        margin: 0 5px; /* Khoảng cách giữa các phần giờ/phút/giây */
+        box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.2); /* Hiệu ứng inset */
+    }
+
+/* Kiểu cho nút Call to Action (nếu có) */
+.banner-button {
+    display: inline-block;
+    background-color: #ffd700; /* Màu vàng Gold */
+    color: #1a1a1a; /* Màu chữ đen */
+    text-decoration: none;
+    padding: 12px 35px; /* Đệm lớn hơn cho nút */
+    border-radius: 30px; /* Bo tròn hoàn toàn */
+    font-weight: bold;
+    font-size: 1.1em;
+    letter-spacing: 1px;
+    transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt mà */
+    box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4);
+}
+
+    .banner-button:hover {
+        background-color: #fffacd; /* Màu vàng nhạt hơn khi hover */
+        color: #000000;
+        transform: translateY(-3px); /* Nâng nhẹ nút lên */
+        box-shadow: 0 6px 15px rgba(255, 215, 0, 0.6);
+    }
+
+
+
+/* ========================================= */
+/* CAROUSEL BASE STYLES */
+/* ========================================= */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%; /* Đảm bảo nó không vượt quá */
+    margin: 25px 0; /* Khoảng cách trên và dưới carousel */
+    overflow: hidden; /* Rất quan trọng để ẩn các slide không hiển thị */
+}
+
+.carousel-track {
+    display: flex; /* Đặt các slide cạnh nhau */
+    transition: transform 0.5s ease-in-out; /* Hiệu ứng chuyển động mượt mà */
+}
+
+.carousel-slide {
+    min-width: 100%; /* Mỗi slide chiếm 100% chiều rộng của container */
+    box-sizing: border-box; /* Bao gồm padding/border trong chiều rộng */
+    display: flex; /* Đảm bảo ảnh và nội dung nằm dọc */
+    flex-direction: column;
+    align-items: center; /* Căn giữa nội dung bên trong slide */
+}
+
+/* ========================================= */
+/* NAVIGATION BUTTONS */
+/* ========================================= */
+.carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1.5em;
+    border-radius: 50%; /* Nút tròn */
+    z-index: 10; /* Đảm bảo nút nằm trên các slide */
+    transition: background-color 0.3s ease;
+    opacity: 0.7;
+}
+
+    .carousel-button:hover {
+        background-color: rgba(0, 0, 0, 0.8);
+        opacity: 1;
+    }
+
+    .carousel-button.prev {
+        left: 10px;
+    }
+
+    .carousel-button.next {
+        right: 10px;
+    }
+
+/* ========================================= */
+/* EXISTING BANNER STYLES (Chỉ điều chỉnh nhỏ) */
+/* ========================================= */
+.banner-image-full-width {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 0;
+    background-color: #0d0d0d;
+    padding: 0;
+    position: relative;
+    /* THÊM DÒNG NÀY ĐỂ BO TRÒN GÓC DƯỚI CỦA KHUNG CHỨA ẢNH */
+    border-bottom-left-radius: 12px; /* Bo tròn góc dưới bên trái */
+    border-bottom-right-radius: 12px; /* Bo tròn góc dưới bên phải */
+}
+
+.main-banner-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    max-height: none;
+    transition: transform 0.3s ease-in-out;
+}
+
+.promotion-content-area {
+    background-color: #0d0d0d; /*color của banner*/
+    color: #f0f0f0;
+    padding: 30px 20px;
+    text-align: center;
+    margin: 0;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    border-bottom-left-radius: 30px; /* Bo tròn góc dưới bên trái */
+    border-bottom-right-radius: 30px; /* Bo tròn góc dưới bên phải */
+    position: relative;
+    z-index: 1;
+}
+
+
+@media (max-width: 768px) {
+    .promotion-content-area {
+        padding: 20px 15px;
+    }
+
+        .promotion-content-area h3 {
+            font-size: 1.8em;
+        }
+    /* ... các điều chỉnh responsive khác */
+}
+
+/*REVIEW SẢN PHẨM*/
+.titleRV {
+    font-size: 2.2em; /* Kích thước lớn hơn cho tiêu đề */
+    font-weight: 650;
+}
+/* 1. Container: Xếp các thẻ nằm ngang */
+.columnRV {
+    display: flex;
+    justify-content: center; /* Căn giữa màn hình */
+    flex-wrap: wrap; /* Tự xuống dòng */
+    gap: 20px; /* Khoảng cách giữa các video */
+    padding: 20px 0;
+    width: 100%;
+}
+
+/* 2. Thẻ Video (Card): Đặt kích thước CỨNG */
+.videoRV {
+    position: relative;
+    width: 260px;
+    height: 460px;
+    background-color: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+
+    /* Hiệu ứng nhấc lên nhẹ khi di chuột */
+    .videoRV:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+/* 3. Video Player: Lấp đầy thẻ */
+.imageRV {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/*Banner 2 bên*/
+.side-banner {
+    position: fixed;
+    top: 120px; /* tùy chỉnh để không đè lên menu */
+    width: 190px;
+    height: auto;
+    z-index: 999;
+}
+
+    .side-banner img {
+        width: 150px;
+        height: auto;
+        border-radius: 10px;
+        
+    }
+
+/* Bên trái */
+.left-banner {
+    left: 10px;
+}
+
+/* Bên phải */
+.right-banner {
+    position: fixed;
+    right: 50px;
+    top: 200px;
+    z-index: 9999;
+}
+
+    .right-banner img {
+        width: 260px; /* to đẹp */
+        height: auto;
+        border-radius: 15px;
+    }
+/* Ảnh nền toàn trang */
+body {
+    background: #f5f5f5; /* màu nền dự phòng */
+    margin: 0;
+    padding: 0;
+}
+
+
+
+
+/* Ẩn banner khi màn hình nhỏ (mobile/tablet) */
+@media (max-width: 1200px) {
+    .side-banner {
+        display: none;
+    }
+}
+
+/* ----- BỐ TRÍ THANH TÌM KIẾM + LOGO ----- */
+.top-nav-container {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* KHUNG THANH TÌM KIẾM */
+.search-center {
+    flex: 1; /* Đẩy tìm kiếm vào giữa */
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+/* LOGO TRÁI */
+.logo-left {
+    display: flex;
+    margin-right: 20px;
+}
+
+    .logo-left .mainlogo {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+    }
+
+/* THANH TÌM KIẾM GIỮA */
+.search-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.search-form {
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    background: white;
+    border-radius: 30px;
+    padding: 2px 5px;
+    border: 1px solid #ddd;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 30px;
+    outline: none;
+    font-size: 15px;
+}
+
+/* ======= SIDEBAR PRODUCTS ======= */
+.sidebar {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+}
+.sidebar h4 {
+        font-size: 18px;
+        font-weight: bold;
+        color: #004d99;
+        margin-bottom: 12px;
+    }
+
+    /* LIST-GROUP Bootstrap override */
+.sidebar .list-group-item {
+        border: none;
+        background: #f2f6ff;
+        padding: 10px 12px;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        transition: 0.25s;
+}
+
+.sidebar .list-group-item a {
+            text-decoration: none;
+            color: #004d99;
+            font-weight: 500;
+            display: block;
+}
+
+ /* Hover */
+.sidebar .list-group-item:hover {
+            background: #004d99;
+}
+
+.sidebar .list-group-item:hover a {
+                color: white;
+}
+
+    /* Active */
+.sidebar .active {
+        background: #004d99 !important;
+}
+
+.sidebar .active a {
+            color: white !important;
+}
+/* ======= PRODUCT CARD ======= */
+.product-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    transition: 0.3s;
+    margin-bottom: 25px;
+    min-height: 430px; /* để card luôn đủ chỗ chứa mô tả dài */
+    display: flex;
+    flex-direction: column;
+}
+
+    .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+/* Ảnh sản phẩm */
+.product-img {
+    width: 100%;
+    height: 220px; /* khung ảnh cao chuẩn cho điện thoại */
+    object-fit: contain !important;
+    background: #fff; /* nền trắng để ảnh không bị viền */
+    padding: 10px; /* tạo khoảng cách để ảnh không dính sát mép */
+    border-bottom: 1px solid #eee;
+}
+
+/* Tên SP */
+.product-card .title {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    min-height: 45px;
+}
+
+/* Mô tả */
+.product-card .desc {
+    font-size: 14px;
+    color: #666;
+    min-height: 40px;
+}
+
+/* Giá */
+.product-card .price {
+    color: #d32f2f;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 10px 0 15px 0;
+}
+
+/* Nút */
+.btn-custom {
+    border-radius: 10px !important;
+    padding: 7px 12px !important;
+    margin-right: 5px;
+}
+
+    .btn-custom.btn-default {
+        background: #f3f3f3;
+    }
+
+        .btn-custom.btn-default:hover {
+            background: #e2e2e2;
+        }
+.page-title {
+    margin-top: 90px;
+}
+
+/* ====== CONTAINER CHUNG ====== */
+.account-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+/* ====== CARD FORM ====== */
+.login-card,
+.register-card {
+    width: 480px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+}
+
+    /* ====== TITLE ====== */
+    .login-card h2,
+    .register-card h2 {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #1a1a1a;
+    }
+
+.login-subtitle,
+.register-subtitle {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/* ===== FORM GROUP ===== */
+.form-group {
+    margin-bottom: 18px;
+}
+
+    .form-group label {
+        font-weight: 600;
+        margin-bottom: 6px;
+        display: block;
+        color: #333;
+    }
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #dcdcdc;
+    background: #fafafa;
+    transition: all 0.25s ease;
+    font-size: 15px;
+}
+
+    .form-control:focus {
+        border-color: #007bff;
+        background: #fff;
+        box-shadow: 0px 0px 6px rgba(0,123,255,0.4);
+        outline: none;
+    }
+
+/* ====== BUTTON ====== */
+.btn-login,
+.btn-register {
+    width: 100%;
+    padding: 12px;
+    background: #007aff;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: 0.25s ease;
+    margin-top: 5px;
+}
+
+    .btn-login:hover,
+    .btn-register:hover {
+        background: #005fd1;
+    }
+
+/* ====== NOTE ====== */
+.login-note,
+.register-note {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #444;
+    text-align: center;
+}
+
+    .login-note a,
+    .register-note a {
+        color: #007aff;
+        font-weight: 600;
+    }
+
+/* ============================
+   CONTAINER
+============================ */
+.cart-container {
+    width: 100%;
+    padding: 30px 0;
+}
+
+.cart-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #1a1a1a;
+}
+
+/* ============================
+   EMPTY CART
+============================ */
+.cart-empty {
+    text-align: center;
+    padding: 40px;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #eee;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+    .cart-empty p {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+/* ============================
+   TABLE
+============================ */
+.cart-table {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e5e5e5;
+}
+
+    .cart-table thead {
+        background: #f5f6fa;
+    }
+
+    .cart-table th {
+        font-weight: 600;
+        color: #333;
+        padding: 14px;
+    }
+
+    .cart-table td {
+        padding: 16px 14px;
+        vertical-align: middle;
+    }
+
+/* ============================
+   PRODUCT CELL
+============================ */
+.cart-product-cell {
+    width: 350px;
+}
+
+.cart-product-info {
+    display: flex;
+    align-items: center;
+}
+
+.cart-product-img img {
+    width: 140px;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.cart-product-name {
+    margin-left: 15px;
+    font-size: 16px;
+}
+
+/* ============================
+   MONEY
+============================ */
+.cart-money,
+.cart-summary-money {
+    color: #d10000;
+    font-weight: 700;
+}
+
+/* ============================
+   REMOVE BUTTON
+============================ */
+.cart-remove-btn {
+    padding: 8px 10px;
+    border-radius: 8px !important;
+    background: #ff4d4f !important;
+    border: none;
+}
+
+    .cart-remove-btn:hover {
+        background: #cc0000 !important;
+    }
+
+/* ============================
+   SUMMARY BOX
+============================ */
+.cart-summary {
+    background: #fff;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+    .cart-summary h3 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+.cart-summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.cart-summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.cart-checkout-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.cart-summary-note {
+    font-size: 13px;
+    margin-top: 10px;
+    color: #777;
+}
+
+/* ============================
+   ACTION LINK
+============================ */
+.cart-clear-link {
+    margin-left: 15px;
+    font-size: 14px;
+    color: #d10000;
+}
+
+    .cart-clear-link:hover {
+        text-decoration: underline;
+    }
+
+    /* =============================
+   CHECKOUT CONTAINER
+============================= */
+.checkout-container {
+    width: 100%;
+    padding: 30px 0 50px 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* =============================
+   CHECKOUT CARD
+============================= */
+.checkout-card {
+    width: 60%;
+    background: #ffffff;
+    padding: 30px 35px;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+}
+
+/* =============================
+   TEXTS
+============================= */
+.checkout-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.checkout-subtitle {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* =============================
+   TEXTAREA
+============================= */
+.checkout-textarea {
+    height: 120px;
+    border-radius: 12px !important;
+    border: 1px solid #d1d5db !important;
+    padding: 12px !important;
+    font-size: 15px;
+    resize: vertical;
+}
+
+.checkout-textarea:focus {
+    border-color: #007bff !important;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.2);
+}
+
+/* =============================
+   BUTTONS
+============================= */
+.checkout-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.checkout-submit {
+    background: #28a745 !important;
+    color: #fff !important;
+    border-radius: 10px !important;
+    padding: 12px 22px !important;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.checkout-submit:hover {
+    background: #1e8a39 !important;
+}
+
+.checkout-back {
+    background: #f0f0f0;
+    color: #333 !important;
+    border-radius: 10px !important;
+    padding: 12px 22px !important;
+    font-size: 16px;
+    border: 1px solid #ddd;
+}
+
+.checkout-back:hover {
+    background: #e5e5e5;
+}

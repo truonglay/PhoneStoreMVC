@@ -1,0 +1,79 @@
+﻿/* ====== LAYOUT ====== */
+.admin-wrapper {
+    display: flex;
+    height: 100vh;
+    background: #f5f6fa;
+    font-family: Segoe UI, sans-serif;
+}
+
+/* ====== SIDEBAR ====== */
+.admin-sidebar {
+    width: 260px;
+    background: #0d3b66;
+    color: white;
+    padding-top: 20px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.admin-logo {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.admin-menu {
+    list-style: none;
+    padding-left: 0;
+}
+
+    .admin-menu li a {
+        display: block;
+        padding: 14px 20px;
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        border-left: 4px solid transparent;
+        transition: 0.2s;
+    }
+
+        .admin-menu li a i {
+            margin-right: 10px;
+        }
+
+        .admin-menu li a:hover {
+            background: #08304d;
+            border-left: 4px solid #f4d35e;
+        }
+
+/* ====== LOGOUT BUTTON ====== */
+.logout-area {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+}
+
+.logout-btn {
+    background: #d62828;
+    padding: 12px 20px;
+    display: block;
+    color: white !important;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 4px;
+}
+
+    .logout-btn:hover {
+        background: #b71c1c;
+    }
+
+/* ====== MAIN CONTENT ====== */
+.admin-content {
+    margin-left: 260px;
+    padding: 30px;
+    width: calc(100% - 260px);
+}

@@ -1,0 +1,63 @@
+﻿@model List<DoAnWeb.Models.Product>
+
+@{
+    ViewBag.Title = "Quản lý sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="page-title">Quản lý sản phẩm</h2>
+
+<a href="/AdminProduct/Create" class="btn btn-primary add-btn">+ Thêm sản phẩm</a>
+
+<table class="table table-striped product-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Mô tả</th>
+            <th>Danh mục</th>
+            <th>Giá</th>
+            <th>Ảnh</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.ProductID</td>
+                <td>@p.NamePro</td>
+                <td>@p.DecriptionPro</td>
+                <td>@p.IDCate</td>
+                <td>@p.Price?.ToString("N0") đ</td>
+                <td><img src="@p.ImagePro" width="60" style="border-radius:6px;" /></td>
+
+                <td>
+                    <a href="/AdminProduct/Edit/@p.ProductID" class="btn btn-warning btn-sm">Sửa</a>
+                    <a href="/AdminProduct/Delete/@p.ProductID"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Xóa sản phẩm này?')">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<style>
+    .table {
+        width: 90%;
+        background: white;
+        font-size: 15px;
+    }
+
+    .add-btn {
+        margin-bottom: 15px;
+    }
+
+    .page-title {
+        margin-bottom: 20px;
+    }
+</style>
